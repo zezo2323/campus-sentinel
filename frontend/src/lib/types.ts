@@ -1,0 +1,18 @@
+export type Role = "admin" | "technician" | "instructor" | "viewer";
+export interface User { id: number; email: string; full_name: string; role: Role; is_active?: boolean; created_at?: string }
+export interface Lab { id: number; name: string; code?: string; location?: string; building?: string; capacity?: number; device_count?: number; online_count?: number; occupied_count?: number; occupancy_rate?: number; switch_name?: string; status?: string }
+export interface Device { id: number; hostname: string; ip_address?: string; ip?: string; status: string; os?: string; os_build?: string; lab_id?: number; lab_name?: string; logged_in_user?: string | null; current_user?: string | null; cpu_percent?: number; cpu?: number; ram_percent?: number; memory_percent?: number; disk_percent?: number; disk_used_percent?: number; last_seen?: string; mac_address?: string }
+export interface Alert { id: number; title?: string; message?: string; description?: string; severity: string; status: string; device_id?: number; device_hostname?: string; hostname?: string; lab_name?: string; assigned_to?: string | number | null; assignee?: string | null; created_at?: string; source?: string }
+export interface AlertRule { id: number; name: string; metric?: string; condition?: string; threshold?: number; severity?: string; enabled?: boolean; muted?: boolean; is_muted?: boolean; created_at?: string }
+export interface ActionJob { id: number; action_type: string; status: string; device_ids?: number[]; device_count?: number; target_count?: number; progress?: number; created_by?: string | number; created_at?: string; result?: string }
+export interface Deployment { id: number; name: string; image_name?: string; image?: string; status: string; progress?: number; lab_id?: number; lab_name?: string; total_devices?: number; completed_devices?: number; created_at?: string; labs?: { lab_id?: number; lab_name?: string; progress?: number; total?: number; completed?: number }[] }
+export interface Attendance { id: number; user_name?: string; full_name?: string; username?: string; student_name?: string; device_hostname?: string; hostname?: string; device_id?: number; lab_name?: string; lab_id?: number; login_at?: string; logged_in_at?: string; start_time?: string; logout_at?: string | null; logged_out_at?: string | null; end_time?: string | null; duration_minutes?: number; duration?: string | number }
+export interface AuditEntry { id: number; actor?: string; actor_email?: string; actor_name?: string; user_email?: string; action: string; target_type?: string; target_id?: string | number; target?: string; source?: string; ip_address?: string; details?: string; created_at?: string; timestamp?: string }
+export interface Overview { total_devices?: number; devices_total?: number; online_devices?: number; devices_online?: number; offline_devices?: number; active_alerts?: number; alerts_active?: number; critical_alerts?: number; occupancy_rate?: number; occupied_devices?: number; total_labs?: number; actions_today?: number; actions_count_today?: number; [key: string]: unknown }
+export const fmtTime = (v?: string | null) => v ? new Date(v).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "—";
+export const pct = (v?: number | null) => typeof v === "number" ? Math.round(v) : 0;
+export const deviceUser = (d: Device) => d.logged_in_user || d.current_user || null;
+export const deviceIp = (d: Device) => d.ip_address || d.ip || "—";
+export const cpuOf = (d: Device) => d.cpu_percent ?? d.cpu ?? 0;
+export const ramOf = (d: Device) => d.ram_percent ?? d.memory_percent ?? 0;
+export const diskOf = (d: Device) => d.disk_percent ?? d.disk_used_percent ?? 0;
